@@ -22,13 +22,13 @@
 
 | Day | Unit | Topic | Notes (`.md`) | Shorts (Topic + Script + Prompts) | Done |
 | :---: | :---: | :--- | :---: | :---: | :---: |
-| **7** | **2.1** | **LangChain Basics & Conversations** (Chat models, message roles, stateless history, prompt templates, API keys & token inspection) | ☐ | ☐ | ☐ |
-| **8** | **2.2** | **Open & Local Models** (Ollama / Hugging Face / Groq, running open-weight models locally or via fast APIs) | ☐ | ☐ | ☐ |
-| **9–10** | **2.3** | **Parameters & Streaming Responses (SSE)** (`temperature`, `top_p`, `text/event-stream`, TTFT, `asyncio` cancellation) | ✅ *(drafted)* | ☐ | ☐ |
-| **11–12** | **2.4** | **Structured Outputs & Tool Calling** (JSON Mode, Pydantic v2 schemas, defining tools & executing functions) | ☐ | ☐ | ☐ |
-| **13–14** | **2.5** | **Multi-turn Tool Loops & Context Management** (Decide → Execute → Evaluate, `tiktoken`, sliding window/summarization) | ☐ | ☐ | ☐ |
-| **15–16** | **2.6** | **Error Handling, Retries & Multimodal APIs** (`429` exponential backoff + jitter, fallbacks, Images/Audio/PDFs) | ✅ *(drafted)* | ☐ | ☐ |
-| **17** | **2.7** | **Module 2 Revision & Interview Q&A** (Async FastAPI, Streaming, Retries, Structured Outputs, Tool Calling) | ☐ | ☐ | ☐ |
+| **7** | **2.1** | **LangChain Basics & Conversations** (Chat models, message roles, stateless history, prompt templates, API keys & token inspection) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **8** | **2.2** | **Open & Local Models** (Ollama / Hugging Face / Groq, running open-weight models locally or via fast APIs) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **9–10** | **2.3** | **Parameters & Streaming Responses (SSE)** (`temperature`, `top_p`, `text/event-stream`, TTFT, `asyncio` cancellation) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **11–12** | **2.4** | **Structured Outputs & Tool Calling** (JSON Mode, Pydantic v2 schemas, defining tools & executing functions) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **13–14** | **2.5** | **Multi-turn Tool Loops & Context Management** (Decide → Execute → Evaluate, `tiktoken`, sliding window/summarization) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **15–16** | **2.6** | **Error Handling, Retries & Multimodal APIs** (`429` exponential backoff + jitter, fallbacks, Images/Audio/PDFs) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **17** | **2.7** | **Module 2 Revision & Interview Q&A** (Async FastAPI, Streaming, Retries, Structured Outputs, Tool Calling) | ✅ | — | ✅ |
 
 ---
 
