@@ -36,10 +36,10 @@
 
 | Days | Topic Group | Notes (`.md`) | Shorts (Topic + Script + Prompts) | Done |
 | :---: | :--- | :---: | :---: | :---: |
-| **18–19** | **Prompt Anatomy & Separation** (System vs User instructions, delimiters, avoiding prompt leakage) | ☐ | ☐ | ☐ |
-| **20–21** | **Prompting Patterns** (Zero-shot, Few-shot, Chain-of-Thought, Self-Consistency, ReAct) | ☐ | ☐ | ☐ |
-| **22–23** | **Prompt Reliability & Safety** (Prompt injection defense, jailbreak guardrails, output validation) | ☐ | ☐ | ☐ |
-| **24** | **Systematic Prompt Evaluation** (Measuring accuracy with `pytest` / Promptfoo, prompt versioning) | ☐ | ☐ | ☐ |
+| **18–19** | **Prompt Anatomy & Separation** (System vs User instructions, delimiters, avoiding prompt leakage) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **20–21** | **Prompting Patterns** (Zero-shot, Few-shot, Chain-of-Thought, Self-Consistency, ReAct) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **22–23** | **Prompt Reliability & Safety** (Prompt injection defense, jailbreak guardrails, output validation) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **24** | **Systematic Prompt Evaluation** (Measuring accuracy with `pytest` / Promptfoo, prompt versioning) | ✅ | ✅ *(included)* | ✅ |
 
 ---
 

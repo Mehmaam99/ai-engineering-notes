@@ -1,39 +1,37 @@
-# Days 13–14 (Unit 2.5): Multi-Turn Tool Loops & Context Management (Roman Urdu + Interview Prep)
+# Days 13–14 (Unit 2.5): Multi-Turn Tool Loops & Context Management (Easy Study Guide)
 
 ---
 
-## 1. Multi-Turn Tool Loops (Agents Ki Buniyaad)
-- Aksar ek kaam 1 tool call mein nahi hota (e.g., *"Ali ki email se Order ID nikalo → phir shipping status dekho → phir refund rule check karo"*).
-- **Solution:** Ek `for step in range(MAX_STEPS):` loop chalao:
-  - Jab tak `ai_msg.tool_calls` aate rahein → tool execute karo → `ToolMessage` wapas bhejo.
-  - Jaise hi `ai_msg.tool_calls` empty ho → final answer return karke loop exit!
-- **`MAX_STEPS` (e.g., 5) Kyun Zaroori Hai?** Agar model stuck ho jaye aur baar-baar same tool call kare, to `MAX_STEPS` infinite loop aur bill explosion rokta hai.
+## 1. Multi-Turn Tool Loops (`MAX_STEPS` Guard)
+Socho user poochta hai: *"Ali ki email se latest Order ID nikalo → shipping status dekho → batao refund milega ya nahi."*
+- Ye kaam 1 tool call mein nahi hoga! Backend ek `for step in range(MAX_STEPS):` loop chalata hai:
+  - Jab tak LLM `tool_calls` bhejta rahe → tool execute karo → `ToolMessage` wapas bhejo.
+  - Jaise hi `tool_calls` empty ho → final answer return karke exit!
+- **`MAX_STEPS = 5` Kyun Mandatory Hai?** Agar model confuse hokar baar-baar same failing tool call karne lage, to `MAX_STEPS` **infinite loop aur API bill explosion** ko rokta hai!
 
 ---
 
 ## 2. Parallel Tool Calling
-- Jab LLM ek hi turn mein 2–3 independent tools maange (e.g., `weather("Lahore")` + `weather("Karachi")`), to unhein `for` loop mein ek-ek karke chalane ke bajaye **`asyncio.gather()`** se **ek sath parallel** run karein!
+- Agar user pooche *"Lahore aur Karachi ka weather batao"*, to LLM ek hi turn mein 2 tool calls bhejta hai.
+- Ek-ek karke chalane ke bajaye **`asyncio.gather()`** se dono **ek sath parallel** run karein (`4s` ke bajaye `2s`!).
 
 ---
 
 ## 3. Context Management (`tiktoken` & Token Budgets)
-- **Trap:** *"Last 10 messages rakho"* fail ho sakta hai agar ek `ToolMessage` mein 30,000 tokens ka raw JSON dump aa gaya!
-- **Production Fixes:**
-  1. **Token Count par Trim Karein (`tiktoken` / `trim_messages`):** Message count ke bajaye `max_tokens` budget par trim karein (aur `SystemMessage` hamesha preserve rakhein).
-  2. **Tool Output Filter Karein:** Tool se 50KB raw JSON LLM ko mat bhejo — sirf zaroori 3–4 fields (`status`, `eta`) return karo.
+- **"Last 10 Messages" Kyun Fail Hota Hai?** Agar ek `ToolMessage` mein `50 KB` ka raw API JSON dump (`25,000 tokens`) aa gaya, to 10 messages bhi context window crash kar denge!
+- **2 Production Fixes:**
+  1. **Token Count par Trim Karein (`tiktoken` / `trim_messages`):** Message count ke bajaye `max_tokens` budget par trim karein (aur `SystemMessage` hamesha rakhein).
+  2. **Tool Output Filter Karein:** 50KB raw JSON LLM ko mat do — sirf zaroori 2–3 fields (`status`, `eta`) return karo!
 
 ---
 
 ## 4. Tool Error Recovery
-- Agar tool fail ho jaye (`Order ID not found` ya `API timeout`), to backend crash mat karo!
+- Agar tool crash ho jaye (`Order ORD-999 not found`), to backend crash mat karo!
 - Error catch karke **`ToolMessage("Error: Order not found, ask user to verify ID")`** wapas LLM ko do — LLM khud recover karega ya user se sahi ID pooch lega.
 
 ---
 
-## Interview Prep Q&A (Quick Revision)
-1. **Tool loop mein `max_steps` limit kyun lagate hain?**
-   - Infinite loop, high latency, aur token bill explosion rokne ke liye.
-2. **Last $N$ messages ke bajaye token count par history trim kyun karte hain?**
-   - Kyunke ek bada `ToolMessage` ya pasted doc hazaron tokens kha sakta hai; `tiktoken` / `trim_messages` exact token budget enforce karta hai.
-3. **Tool fail ho jaye to kya karna chahiye?**
-   - Crash karne ke bajaye clear error message `ToolMessage` mein wapas LLM ko bhejna chahiye taake wo self-correct kar sake.
+## Quick Interview Q&A
+1. **Tool loop mein `MAX_STEPS` kyun lagate hain?** Infinite loop aur token bill explosion rokne ke liye.
+2. **Last 10 messages ke bajaye token count par trim kyun karte hain?** Kyunke ek bada `ToolMessage` hazaron tokens kha sakta hai.
+3. **Tool fail ho jaye to kya karein?** Crash karne ke bajaye clear error string `ToolMessage` mein wapas LLM ko dein.
