@@ -46,6 +46,10 @@
 
 ---
 
-## Module 4: RAG (In Progress — Days 25–29)
-31. **RAG vs Fine-Tuning:** Use **RAG** for fresh/private facts, citations, and access control; use **Fine-Tuning** for tone, style, and format.
-32. **Embeddings & Similarity:** Dense embeddings map meaning to vectors (always use the **same** embedding model for docs & queries); **Cosine Similarity** and **Dot Product** match when vectors are normalized.
+## Module 4: RAG — Retrieval-Augmented Generation (Days 25–56)
+31. **RAG vs Fine-Tuning:** Use **RAG** for fresh/private facts, citations, and access control; use **Fine-Tuning (LoRA)** for tone, style, and format (freezes 98% of weights, trains tiny adapters).
+32. **Embeddings & Similarity:** Dense embeddings map meaning to vectors (always use the **same** embedding model for docs & queries); **Cosine Similarity** (angle) and **Dot Product** match when vectors are normalized; **L2** = straight-line distance.
+33. **Chunking & Metadata:** Use **Recursive Splitting** (`300–800` tokens + `10–20%` overlap); **Parent-Child** searches small chunks (`150` tokens) and feeds the large parent (`800` tokens) to the LLM; prepend `[Doc | Section]` headers + metadata.
+34. **Vector DBs (`HNSW` vs `IVF-Flat`) & `pgvector`:** **HNSW** is a fast graph (~99% recall, high RAM, no training); **IVF-Flat** uses clusters (low RAM, needs training); **`pgvector`** keeps relational data + vectors in one ACID DB; always **Pre-Filter** metadata before Top-K.
+35. **Hybrid Search & Reranking:** Combine **BM25** (exact codes like `ERR-4042`) + **Dense Vectors** via **RRF** (rank fusion), then run **Two-Stage Retrieval**: Bi-Encoder (`Top-50`, 20ms) → Cross-Encoder Reranker (`Top-5`, accurate); use **Query Rewriting** for follow-ups.
+36. **RAGAS & Debugging:** **Precision** = low noise (fix with Reranker); **Recall** = nothing missed (fix with `Top-K`/Hybrid); **Faithfulness** = grounded in `<context>` (fix with `temp=0` + strict prompt); inspect `retrieved_chunks` first to separate **Retrieval** vs **Generation** bugs.

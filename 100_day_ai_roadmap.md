@@ -47,11 +47,11 @@
 
 | Days | Topic Group | Notes (`.md`) | Shorts (Topic + Script + Prompts) | Done |
 | :---: | :--- | :---: | :---: | :---: |
-| **25–29** | **RAG Fundamentals & Embeddings** (Why RAG vs Fine-Tuning, dense embeddings, cosine similarity) | ☐ | ☐ | ☐ |
-| **30–35** | **Document Parsing & Chunking Strategies** (Fixed, recursive, semantic, parent-child chunking, metadata) | ☐ | ☐ | ☐ |
-| **36–42** | **Vector Databases & Indexing** (`pgvector`, Qdrant/Chroma, HNSW vs IVF-Flat, filtering) | ☐ | ☐ | ☐ |
-| **43–49** | **Hybrid Search & Reranking** (BM25 + Dense Vectors, RRF, Cross-Encoder Reranking, Query Rewriting) | ☐ | ☐ | ☐ |
-| **50–56** | **RAG Evaluation & Production Debugging** (RAGAS: Faithfulness, Context Precision/Recall, Citations) | ☐ | ☐ | ☐ |
+| **25–29** | **RAG Fundamentals & Embeddings** (Why RAG vs Fine-Tuning, dense embeddings, cosine similarity) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **30–35** | **Document Parsing & Chunking Strategies** (Fixed, recursive, semantic, parent-child chunking, metadata) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **36–42** | **Vector Databases & Indexing** (`pgvector`, Qdrant/Chroma, HNSW vs IVF-Flat, filtering) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **43–49** | **Hybrid Search & Reranking** (BM25 + Dense Vectors, RRF, Cross-Encoder Reranking, Query Rewriting) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **50–56** | **RAG Evaluation & Production Debugging** (RAGAS: Faithfulness, Context Precision/Recall, Citations) | ✅ | ✅ *(2 Shorts)* | ✅ |
 
 ---
 
