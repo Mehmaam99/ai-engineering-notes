@@ -70,10 +70,10 @@
 
 | Days | Topic Group | Notes (`.md`) | Shorts (Topic + Script + Prompts) | Done |
 | :---: | :--- | :---: | :---: | :---: |
-| **84–88** | **Guardrails, Security & PII Redaction** (Input/Output validation, prompt injection, secrets & compliance) | ☐ | ☐ | ☐ |
-| **89–92** | **Cost, Latency & Semantic Caching** (Redis semantic cache, model routing, token/cost observability) | ☐ | ☐ | ☐ |
-| **93–96** | **Open Models & Fine-Tuning (LoRA)** (Ollama/vLLM, Unsloth LoRA, when to Fine-Tune vs RAG) | ☐ | ☐ | ☐ |
-| **97–100** | **AI System Design, LLMOps & Mock Interviews** (Tracing, CI/CD eval gates, scaling, CV deep-dives) | ☐ | ☐ | ☐ |
+| **84–88** | **Guardrails, Security & PII Redaction** (Input/Output validation, prompt injection, secrets & compliance) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **89–92** | **Cost, Latency & Semantic Caching** (Redis semantic cache, model routing, token/cost observability) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **93–96** | **Open Models & Fine-Tuning (LoRA)** (Ollama/vLLM, Unsloth LoRA, when to Fine-Tune vs RAG) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **97–100** | **AI System Design, LLMOps & Mock Interviews** (Tracing, CI/CD eval gates, scaling, CV deep-dives) | ✅ | ✅ *(2 Shorts)* | ✅ |
 
 ---
 

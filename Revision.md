@@ -62,3 +62,11 @@
 39. **LangGraph:** Cyclic State Machine (`State` + `add_messages` reducer, `Nodes`, `Conditional Edges`); **`PostgresSaver` + `thread_id`** gives crash recovery, multi-turn memory, and HITL.
 40. **Agent Memory & HITL:** **Short-Term** = `thread_id` (1 chat); **Long-Term** = `user_id` (`Semantic` facts, `Episodic` past runs, `Procedural` rules); **`interrupt()`** pauses risky tools to Postgres and resumes via `Command(resume=...)` without blocking servers.
 41. **MCP & Multi-Agent:** **MCP** ("USB-C for AI") turns $M \times N$ into $M + N$ exposing **Tools, Resources, Prompts** over `stdio` (local) or `HTTP/SSE` (remote); stick to **1 Single Agent** until >10–15 tools or strict isolation requires **Supervisor/Handoff**.
+
+---
+
+## Module 6: Shipping to Production (Days 84–100)
+42. **Guardrails & PII:** Run fast **Input/Output Guardrails** in **parallel** with main LLM via `asyncio.gather()` (zero extra latency); protect sensitive PII with **Mask → LLM → Unmask** (Presidio/regex).
+43. **Semantic & Prefix Caching:** **Redis Semantic Cache** (`Cosine >= 0.95`) answers paraphrased FAQs in ~20ms at $0 cost (never cache private user data!); **Provider Prefix Caching** gives 50–90% discounts when static instructions stay first and dynamic timestamps stay last.
+44. **Fine-Tuning (`LoRA`/`QLoRA`):** Follow `Prompting → RAG → Fine-Tuning`; **LoRA** freezes base weights and trains 1–2% adapters; **QLoRA** 4-bit quantizes the base to fine-tune 8B on a 16GB GPU; **Distillation** trains a fast 8B on Frontier outputs for 20x savings.
+45. **AI System Design & LLMOps:** Answer System Design in 5 steps (`Math → Architecture → Trade-offs → Safety → Evals`); use **Tracing** (LangSmith/Langfuse) to X-ray every step and **CI/CD Eval Gates** (`pytest` on every PR) to block regressions.
