@@ -59,10 +59,10 @@
 
 | Days | Topic Group | Notes (`.md`) | Shorts (Topic + Script + Prompts) | Done |
 | :---: | :--- | :---: | :---: | :---: |
-| **57–63** | **Agentic Loops & Planning** (ReAct, Plan-and-Execute, Reflection, Workflows vs Autonomous Agents) | ☐ | ☐ | ☐ |
-| **64–70** | **LangGraph & Stateful Orchestration** (State, Nodes, Conditional Edges, Cycles, Checkpointing) | ☐ | ☐ | ☐ |
-| **71–76** | **Agent Memory & Human-in-the-Loop (HITL)** (Short-term vs PostgreSQL long-term memory, approval gates) | ☐ | ☐ | ☐ |
-| **77–83** | **MCP (Model Context Protocol) & Multi-Agent** (MCP servers/clients, Supervisor patterns, error recovery) | ☐ | ☐ | ☐ |
+| **57–63** | **Agentic Loops & Planning** (ReAct, Plan-and-Execute, Reflection, Workflows vs Autonomous Agents) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **64–70** | **LangGraph & Stateful Orchestration** (State, Nodes, Conditional Edges, Cycles, Checkpointing) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **71–76** | **Agent Memory & Human-in-the-Loop (HITL)** (Short-term vs PostgreSQL long-term memory, approval gates) | ✅ | ✅ *(2 Shorts)* | ✅ |
+| **77–83** | **MCP (Model Context Protocol) & Multi-Agent** (MCP servers/clients, Supervisor patterns, error recovery) | ✅ | ✅ *(2 Shorts)* | ✅ |
 
 ---
 

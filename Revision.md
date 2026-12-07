@@ -53,3 +53,12 @@
 34. **Vector DBs (`HNSW` vs `IVF-Flat`) & `pgvector`:** **HNSW** is a fast graph (~99% recall, high RAM, no training); **IVF-Flat** uses clusters (low RAM, needs training); **`pgvector`** keeps relational data + vectors in one ACID DB; always **Pre-Filter** metadata before Top-K.
 35. **Hybrid Search & Reranking:** Combine **BM25** (exact codes like `ERR-4042`) + **Dense Vectors** via **RRF** (rank fusion), then run **Two-Stage Retrieval**: Bi-Encoder (`Top-50`, 20ms) → Cross-Encoder Reranker (`Top-5`, accurate); use **Query Rewriting** for follow-ups.
 36. **RAGAS & Debugging:** **Precision** = low noise (fix with Reranker); **Recall** = nothing missed (fix with `Top-K`/Hybrid); **Faithfulness** = grounded in `<context>` (fix with `temp=0` + strict prompt); inspect `retrieved_chunks` first to separate **Retrieval** vs **Generation** bugs.
+
+---
+
+## Module 5: AI Agents (Days 57–83)
+37. **Workflow vs Agent:** Use **Workflow** for fixed repeatable steps (`Audio → Summary → DB`); use **Autonomous Agent** only when dynamic tool choice is needed.
+38. **Agent Patterns:** **ReAct** (`Thought → Action → Obs`, adaptive), **Plan-and-Execute** (plan once, execute cheaply), **Reflection** (`Draft → Critique → Fix`, high quality, higher latency).
+39. **LangGraph:** Cyclic State Machine (`State` + `add_messages` reducer, `Nodes`, `Conditional Edges`); **`PostgresSaver` + `thread_id`** gives crash recovery, multi-turn memory, and HITL.
+40. **Agent Memory & HITL:** **Short-Term** = `thread_id` (1 chat); **Long-Term** = `user_id` (`Semantic` facts, `Episodic` past runs, `Procedural` rules); **`interrupt()`** pauses risky tools to Postgres and resumes via `Command(resume=...)` without blocking servers.
+41. **MCP & Multi-Agent:** **MCP** ("USB-C for AI") turns $M \times N$ into $M + N$ exposing **Tools, Resources, Prompts** over `stdio` (local) or `HTTP/SSE` (remote); stick to **1 Single Agent** until >10–15 tools or strict isolation requires **Supervisor/Handoff**.
